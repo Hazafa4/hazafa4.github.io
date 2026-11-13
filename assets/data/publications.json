@@ -1,5 +1,23 @@
 [
   {
+    "id": "hazafa2025identification",
+    "type": "thesis",
+    "title": "Identification of Novel Epithelial-Mesenchymal Transition (EMT) and DNA Damage Repair (DDR)-Related Prognostic Gene Signatures as Predictive Biomarkers in Six Cancer Cohorts",
+    "authors": [
+      {"family": "Hazafa", "given": "A."}
+    ],
+    "container": "University of Salerno",
+    "year": 2025,
+    "volume": null,
+    "issue": null,
+    "firstPage": null,
+    "lastPage": null,
+    "article": null,
+    "publisher": null,
+    "doi": null,
+    "url": "https://hdl.handle.net/11386/4969114"
+  },
+  {
     "id": "naeem2023explorations",
     "type": "article",
     "title": "Explorations of CRISPR/Cas9 for improving the long-term efficacy of universal CAR-T cells in tumor immunotherapy",

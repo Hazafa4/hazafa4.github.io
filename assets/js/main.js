@@ -279,6 +279,9 @@ function formatApa(p) {
     return start + title + ". In <i>" + container + "</i>" + (pages ? " (pp. " + pages + ")" : "") +
       ". " + escapeHtml(p.publisher) + ". " + recordLink(p);
   }
+  if (p.type === "thesis") {
+    return start + "<i>" + title + "</i> [Doctoral dissertation, " + container + "]. " + recordLink(p);
+  }
   let source = "<i>" + container + "</i>";
   if (p.volume) source += ", <i>" + escapeHtml(p.volume) + "</i>";
   if (p.issue) source += "(" + escapeHtml(p.issue) + ")";
@@ -292,7 +295,7 @@ function bibtexValue(text) {
 }
 
 function formatBibtex(p) {
-  const entryType = { article: "article", chapter: "incollection", preprint: "misc" }[p.type];
+  const entryType = { article: "article", chapter: "incollection", preprint: "misc", thesis: "phdthesis" }[p.type];
   const fields = [];
   fields.push(["author", p.authors.map(function (a) { return a.family + ", " + a.given; }).join(" and ")]);
   fields.push(["title", "{" + p.title + "}"]);
@@ -302,6 +305,9 @@ function formatBibtex(p) {
   } else if (p.type === "preprint") {
     fields.push(["howpublished", p.container]);
     fields.push(["note", "Preprint"]);
+  } else if (p.type === "thesis") {
+    fields.push(["school", p.container]);
+    fields.push(["type", "PhD thesis"]);
   } else {
     fields.push(["journal", p.container]);
   }
@@ -325,16 +331,16 @@ function formatRis(p) {
   function add(tag, value) {
     if (value) lines.push(tag + "  - " + value);
   }
-  add("TY", { article: "JOUR", chapter: "CHAP", preprint: "UNPB" }[p.type]);
+  add("TY", { article: "JOUR", chapter: "CHAP", preprint: "UNPB", thesis: "THES" }[p.type]);
   p.authors.forEach(function (a) { add("AU", a.family + ", " + a.given); });
   add("TI", p.title);
-  add("T2", p.container);
+  if (p.type !== "thesis") add("T2", p.container);
   add("PY", String(p.year));
   add("VL", p.volume);
   add("IS", p.issue);
   add("SP", p.firstPage || p.article);
   add("EP", p.lastPage);
-  add("PB", p.publisher);
+  add("PB", p.type === "thesis" ? p.container : p.publisher);
   add("DO", p.doi);
   add("UR", recordLink(p));
   lines.push("ER  - ");
